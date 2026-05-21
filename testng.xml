@@ -6,7 +6,7 @@
     </listeners>
 
 
-    <test name="Test on ChromeBrowser">
+    <test name="Test on ChromeBrowser" >
         <parameter name="browser" value="chrome"/>
 
         <classes>
@@ -15,7 +15,7 @@
 
     </test>
 
-    <test name="Test on Safari browser">
+    <test name="Test on Safari browser"  >
         <parameter name="browser" value="safari"/>
 
         <classes>
