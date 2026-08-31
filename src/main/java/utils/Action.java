@@ -2,18 +2,19 @@ package utils;
 
 import driver.DriverManager;
 import io.qameta.allure.Allure;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 
 public class Action {
     public static void takeScreenshot(String fileName)   {
-         WaitUtils.waitForPageLoad();
+
         File source = ((TakesScreenshot) DriverManager.getDriver())
                 .getScreenshotAs(OutputType.FILE);
 
@@ -33,5 +34,28 @@ public class Action {
             System.err.println("Screenshot failed: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    public static String getText(By locator) {
+
+        return WaitUtils.waitForVisibility(locator).getText();
+    }
+    public static void click(By locator){
+         WaitUtils.waitForClickability(locator).click();
+    }
+
+    public static void enterText(By locator, String text){
+        WaitUtils.waitForVisibility(locator).sendKeys(text);
+    }
+
+    public static void pressEnter() {
+        new Actions(DriverManager.getDriver())
+                .sendKeys(Keys.ENTER)
+                .perform();
+    }
+
+    public  static List<WebElement> findAllElements (By locator){
+        WaitUtils.waitForVisibility(locator);
+    return DriverManager.getDriver().findElements(locator);
     }
 }

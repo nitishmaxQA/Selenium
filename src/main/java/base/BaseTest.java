@@ -1,36 +1,32 @@
 package base;
 
 import driver.DriverManager;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestResult;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Parameters;
+import org.testng.annotations.*;
 import utils.Action;
 
+
 public class BaseTest {
-    protected WebDriver driver;
+    private static final Logger logger = LogManager.getLogger(BaseTest.class);
+      protected WebDriver driver;
 
     @Parameters("browser")
-    @BeforeClass
-    public void setup(String browser){
-        DriverManager.initiateDriver(browser);
-        driver = DriverManager.getDriver();
+    @BeforeMethod
+  // public void setup(@Optional("safari") String browser){
+       public void setup( String browser){
+        logger.info("===== Test Started =====");
+        driver = DriverManager.initiateDriver(browser);
     }
+
 
     @AfterMethod
-    public void takeScreenshot(ITestResult result){
+    public void tearDown(ITestResult result){
+        logger.info("===taking screenshot===");
         Action.takeScreenshot(result.getName());
-    }
-
-    @AfterClass
-    public void tearDown(){
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        logger.info("===== Quitting Driver =====");
         DriverManager.quitDriver();
     }
 }

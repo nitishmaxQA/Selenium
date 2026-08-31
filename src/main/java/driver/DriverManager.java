@@ -6,7 +6,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.safari.SafariDriver;
 
 public class DriverManager {
-    private static   final ThreadLocal<WebDriver> driver = new ThreadLocal<>();  //parellal test
+    private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();  //parellal test
 
     public static  WebDriver initiateDriver(String browser){
 
